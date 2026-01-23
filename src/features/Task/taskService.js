@@ -1,18 +1,20 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8000/api/tasks";
+// Use environment variable
+const API_URL = `${process.env.REACT_APP_API_URL}/tasks`;
 
+// Create task
 const createTask = async (task, token) => {
   const config = {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   };
-
   const response = await axios.post(API_URL, task, config);
   return response.data;
 };
 
+// Get tasks
 const getTasks = async (token) => {
   const config = {
     headers: {
@@ -23,6 +25,7 @@ const getTasks = async (token) => {
   return response.data;
 };
 
+// Delete task
 const deleteTask = async (id, token) => {
   const config = {
     headers: {
