@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// Use environment variable
-const API_URL = `${process.env.REACT_APP_API_URL}/tasks`;
+// Vite environment variable
+const API_URL = `${import.meta.env.VITE_API_URL}/tasks`;
 
 // Create task
 const createTask = async (task, token) => {

@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// Use the environment variable
-const API_URL = process.env.REACT_APP_API_URL;
+// Vite environment variable
+const API_URL = import.meta.env.VITE_API_URL + "/users";
 
 // Register user
 const register = async (userData) => {
