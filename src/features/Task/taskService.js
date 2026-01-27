@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// Vite environment variable
-const API_URL = `${import.meta.env.VITE_API_URL}/tasks`;
+ 
+const API_URL = `http://localhost:8000/api/tasks`;
 
 // Create task
 const createTask = async (task, token) => {

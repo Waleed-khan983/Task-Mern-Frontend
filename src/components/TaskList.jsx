@@ -4,41 +4,49 @@ import { getTasks, reset } from "../features/Task/taskSlice";
 import { toast } from "react-toastify";
 import Spinner from "./Spinner";
 import TaskItem from "./TaskItem";
-import { useNavigate } from "react-router-dom";
-import AOS from 'aos';
+import AOS from "aos";
+
 const TaskList = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { isError, message, tasks, isLoading } = useSelector(
-    (state) => state.task
-  );
+
+  const {
+    isError,
+    message,
+    tasks = [],   // ✅ fallback safety
+    isLoading,
+  } = useSelector((state) => state.task);
 
   useEffect(() => {
     if (isError) {
-      console.log(message);
       toast.error(message);
     }
+
     dispatch(getTasks());
+
     return () => {
       dispatch(reset());
     };
-  }, [navigate, isError, message, dispatch]);
+  }, [isError, message, dispatch]);
 
-  useEffect(() =>{
+  useEffect(() => {
     AOS.refresh();
-  },[tasks])
-  return isLoading ? (
-    <Spinner />
-  ) : (
+  }, [tasks]);
+
+  if (isLoading) {
+    return <Spinner />;
+  }
+
+  return (
     <section>
-      <div className="grid  sm:grid-cols-2 md:grid-cols-3">
-        {tasks.length == 0 ? (
-          <h1 className="text-center text-xl  mt-4 font-semibold  text-red-600">
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {tasks.length === 0 ? (
+          <h1 className="col-span-full text-center text-xl mt-4 font-semibold text-red-600">
             No task found
           </h1>
         ) : (
-          tasks.length > 0 &&
-          tasks.map((task) => <TaskItem key={task._id} task={task} />)
+          tasks.map((task) => (
+            <TaskItem key={task._id} task={task} />
+          ))
         )}
       </div>
     </section>

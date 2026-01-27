@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Base URL from environment
-const API_URL = `${import.meta.env.VITE_API_URL}/api/users`;
+const API_URL = `http://localhost:8000/api/users`;
 
 // Register user
 const register = async (userData) => {
